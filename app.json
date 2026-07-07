@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "2.17",
+    "slug": "night-reader",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "nightreader",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {}
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+web-build/
+assets/audio/
+*.mp3
+
+backend/.env
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
