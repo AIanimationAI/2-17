@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18262b"><link rel="icon" type="image/svg+xml" href="/mark.svg"><title>Night Line · 2:17</title><link rel="stylesheet" href="board.css"><script defer src="board.js"></script></head>
+<body><a class="skip" href="#case">Skip to case</a>
+<header class="mast"><a href="/" class="brand" aria-label="2:17 studio">2:17</a><span class="brand-sub">Night Line</span><nav aria-label="Main"><a href="#evidence">Caseboard</a><a href="/" class="studio-link">Studio <span aria-hidden="true">↗</span></a></nav></header>
+<main id="case">
+<svg class="thread-layer" aria-hidden="true"><g class="ghost"><path id="ghost-log"/><path id="ghost-plan"/></g><g class="ink"><path id="ink-log"/><path id="ink-plan"/></g><path id="loose-thread" hidden/></svg>
+<section class="hero" aria-labelledby="headline">
+<div class="intro"><p class="eyebrow"><span></span> Fictional case <b>/</b> 01</p><h1 id="headline">Who’s on<br>the <em>line?</em></h1><p class="deck">A voice at the front desk. A room the night clerk can’t place. Two records to trace the call.</p>
+<div class="actions"><button class="primary" id="pick-up"><span aria-hidden="true">▶</span> Pick up the receiver</button><button class="text-btn" id="transcript">Read transcript</button></div>
+<p class="call-meta" id="call-status" role="status">Incoming message · 02:17 AM</p></div>
+<button class="receiver" id="receiver" aria-label="Play the incoming voicemail"><img src="receiver.webp" width="640" height="880" alt=""><span class="phone-pin" id="phone-pin" aria-hidden="true"></span></button>
+</section>
+<section class="evidence" id="evidence" aria-labelledby="evidence-title"><div class="evidence-head"><div><p class="eyebrow">The Orison Hotel</p><h2 id="evidence-title">Follow the thread.</h2></div><p class="count" id="count" aria-live="polite">0 / 2 linked</p></div>
+<div class="pieces">
+<button class="artifact log" id="open-log" aria-label="Examine the switchboard log"><span class="pin" id="log-pin" aria-hidden="true"></span><span class="object-label">Front desk <b>/</b> Telephone</span><strong>Switchboard log</strong><span class="log-rows" aria-hidden="true"><span>01:56 <i>Wake-up</i></span><span>02:17 <i>Incoming</i></span><span>02:41 <i>Internal</i></span></span><span class="object-action" id="log-action">Examine record ↗</span></button>
+<button class="artifact plan" id="open-plan" aria-label="Examine the hotel floor plan"><span class="pin" id="plan-pin" aria-hidden="true"></span><span class="object-label">Maintenance <b>/</b> Floor 2</span><strong>Hotel floor plan</strong><svg viewBox="0 0 270 62" class="mini-plan" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 4h250v50H6zM8 32h246M48 4v28m38-28v28m42-28v28m40-28v28m40-28v28M39 34v21m64-21v21m52-21v21m58-21v21"/><path d="M218 38h25v12h-25z"/></g><circle cx="231" cy="44" r="11" fill="none" stroke="#eb976d" stroke-width="2"/></svg><span class="object-action" id="plan-action">Examine plan ↗</span></button></div>
+<p class="instruction" id="instruction">Open a record and find the detail that connects it to the call.</p></section>
+<section class="ending" id="ending" hidden aria-labelledby="ending-title"><div><p class="eyebrow">Reconstruction · Fiction</p><h2 id="ending-title">Where the line ends.</h2><p id="summary"></p></div><button class="primary" id="play-ending">▶ Listen to the case</button><details><summary>Read the reconstruction</summary><p id="ending-text"></p></details><audio id="final-audio" src="reconstruction.wav" preload="none"></audio></section>
+<footer><span>2:17 · Night Line</span><button class="text-btn" id="reset" hidden>Start this case again</button></footer>
+</main><audio id="voicemail" src="voicemail.wav" preload="none"></audio>
+<dialog id="sheet" aria-labelledby="sheet-title"><button type="button" id="close-sheet" aria-label="Close evidence">×</button><div id="sheet-content"></div></dialog>
+<noscript>Enable JavaScript to follow the evidence.</noscript></body></html>

@@ -1,0 +1,43 @@
+import type {NightSource} from "../../night-store.js";
+export interface MysteryFile {
+  id:string; title:string; place:string; status:string; photoQuery:string; terms:string[];
+  sources:NightSource[]; questions:string[]; answers:string[]; brief:string;
+}
+export const mysteryFiles:MysteryFile[]=[
+  {id:"tremonton-film",title:"The film from Tremonton",place:"Utah, US",status:"Archival sighting report",photoQuery:"Tremonton Utah",
+    terms:["Utah","Project Blue Book","PURSUE","Тремонтон","Юта"],
+    sources:[{title:"US National Archives · Project Blue Book film inventory",url:"https://prologue.blogs.archives.gov/wp-content/uploads/sites/9/2018/03/report.pdf",
+      boardNote:{subject:"The 1952 film reel", detail:"The Project Blue Book inventory lists the date, location and format of the Tremonton film."}},
+      {title:"PURSUE · Federal UAP document index, DOW-UAP-D098",url:"https://www.war.gov/UFO/Drop/",
+      boardNote:{subject:"The 1953 film analysis",detail:"The release index lists a 1953 film analysis covering Utah and Montana."}}],
+    questions:["What’s the first thing you’d look for if somebody showed you an old UFO film?","Can I find that film without knowing what the objects were?","Does the newer release settle the question?"],
+    answers:["A date and a place. The Project Blue Book inventory has both. Look down the list of films to July second, nineteen fifty-two. The place is Tremonton, Utah. The observer is listed as Newhouse.",
+      "Yes. The inventory even describes the physical item: a sixteen-millimetre colour film on a three-inch reel. Those details are surprisingly useful. They separate this entry from the Montana film listed just above it.",
+      "The federal release index lists a nineteen fifty-three film analysis under DOW UAP D zero nine eight, with Montana and Utah as locations. That gives a reader a second document to look for. An inventory and a catalogue entry tell us what was filed. They do not establish what flew over Tremonton."],
+    brief:"A Project Blue Book inventory records a colour film from Tremonton, Utah, dated July 2, 1952. The federal PURSUE index also lists a 1953 film analysis covering Utah and Montana. Neither catalogue entry identifies the objects."},
+  {id:"rendlesham-lights",title:"One sheet from Rendlesham Forest",place:"Suffolk, UK",status:"Reported lights",photoQuery:"Rendlesham Forest",terms:["Britain","Suffolk","Rendlesham","Рендлшем","Рендлешем","Англия"],
+    sources:[{title:"The National Archives · UFO reports and the Rendlesham correspondence",url:"https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/"}],
+    questions:["If I asked the British archives for the Rendlesham file, how much paper would they bring out?","Two nights and just one sheet?","So what was the official conclusion?"],
+    answers:["There’s a distinction the archivists make. The event took place in Suffolk in December nineteen eighty. Lights were reported near the rear gate of RAF Woodbridge. Service personnel investigated in the forest on two nights.",
+      "One sheet about the event itself in the holdings described by The National Archives. There is more correspondence, much of it from people asking for information. A thick folder can tell you how much interest a case attracted without giving you more eyewitness accounts.",
+      "The Ministry of Defence said it saw no threat to airspace or national security. That answers a question about defence. The archive’s account does not identify a craft or establish where the lights came from."],
+    brief:"In December 1980, military personnel investigated reports of lights in Rendlesham Forest. The British archive distinguishes a one-sheet event report from later enquiries. The Ministry of Defence found no threat to national security."},
+  {id:"aguadilla-film",title:"The lights off Aguadilla",place:"Puerto Rico",status:"Published assessment",photoQuery:"Crash Boat Beach Aguadilla sunset",terms:["Aguadilla","Puerto Rico","Агуадилья","Пуэрто Рико"],
+    sources:[{title:"AARO · Puerto Rico case resolution, March 2025",url:"https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_Puerto_Rico_UAP_Case_Resolution.pdf",
+      boardNote:{subject:"The objects’ movement",detail:"AARO’s published assessment gives its findings on the movement and possible identity of the objects."}}],
+    questions:["Can a moving camera make an object look as if it has suddenly picked up speed?","Was there an explanation for the lights?","Why does the report use two confidence levels?"],
+    answers:["That’s one of the questions in a thermal recording from Aguadilla. On April twenty-sixth, twenty thirteen, a camera aboard a Customs and Border Protection aircraft recorded objects near the airport. In the footage they appeared to separate and to meet the ocean.",
+      "AARO published its assessment in March twenty twenty-five. Its reconstruction found two objects drifting with the wind. It concluded with high confidence that they had shown no anomalous behaviour.",
+      "Because identifying an object and accounting for its movement are different questions. The agency had moderate confidence that the objects were sky lanterns. It was more confident about their movement than their identity."],
+    brief:"A 2013 thermal recording near Aguadilla appeared to show unusual movement. AARO’s 2025 report found high confidence in ordinary movement and moderate confidence that the two objects were sky lanterns."},
+  {id:"saint-malo-lights",title:"Five minutes after midnight in Saint-Malo",place:"Brittany, France",status:"Identified by GEIPAN",photoQuery:"Saint Malo ramparts",terms:["Brittany","France","Saint Malo","Сен Мало","Франция","lanterns"],
+    sources:[{title:"CNES / GEIPAN · Saint-Malo, July 14, 2008",url:"https://cnes-geipan.fr/fr/cas/2008-07-02216",
+      boardNote:{subject:"The observed lights",detail:"GEIPAN’s case entry records the witness account and its classification."}},
+      {title:"GEIPAN · Investigating sky-lantern observations",url:"https://www.cnes-geipan.fr/en/actualites/lanternes-thailandaises",
+      boardNote:{subject:"Identifying sky lanterns",detail:"GEIPAN describes how it investigates reports involving sky lanterns."}}],
+    questions:["What do we know about the night itself?","Did the French investigators leave it open?","What’s the point of keeping a solved sighting in the archive?"],
+    answers:["The French GEIPAN file gives a narrow window: midnight to five past, on July fourteenth, two thousand eight. A witness in Saint-Malo reported an observation in a clear sky.",
+      "They classified the case as A. Their identification was sky lanterns. A person can report something unfamiliar in good faith and an investigation can still reach an ordinary explanation.",
+      "Because you can compare what somebody initially saw with what was later established. GEIPAN has also published a separate account of how it investigates lantern reports. Both sources are in the notes."],
+    brief:"A witness reported an observation just after midnight in Saint-Malo on July 14, 2008. GEIPAN classified it as an identified sighting of sky lanterns."},
+];

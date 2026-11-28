@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="114" viewBox="0 0 240 114" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">2:17</title>
+  <rect x="1" y="1" width="238" height="112" rx="15" fill="#18292d"/>
+  <rect x="3" y="3" width="234" height="108" rx="13" fill="none" stroke="#a28b5d" stroke-width="1.5"/>
+  <path d="M22 27h196" fill="none" stroke="#9b8a62" stroke-width="1.25"/>
+  <path d="M24 23v4m14-4v4m14-7v7m14-4v4m14-4v4m14-7v7m14-4v4m14-4v4m14-7v7m14-4v4m14-4v4m14-7v7m14-4v4m14-4v4" stroke="#c1a371" fill="none" stroke-width="1.5"/>
+  <path d="M101 13h10l-5 8z" fill="#d06149"/>
+  <g transform="translate(26 39)" fill="#f4e8cb">
+    <path d="M1 19C1.8 7.3 11 0 25.3 0c14.4 0 23 7.5 23 18.6 0 8.4-4.8 13.6-13.1 19.2L21 47.5h28.4V59H0V48.8l27-19c5.7-4 8.2-7 8.2-10.7 0-4.9-3.7-7.9-9.8-7.9-6.7 0-10.7 3.6-11.4 9.2z"/>
+    <path d="M90 13.9 108.3 1h12.2v58h-13.8V16.8L94.2 25z"/>
+    <path d="M137 1h49.8v10.2c-11.3 13.1-19.5 28-24.1 47.8h-15.2c4.1-17.2 13.5-35.2 24.3-46.4H137z"/>
+  </g>
+  <g fill="#d4a958"><circle cx="96.5" cy="58.5" r="6.5"/><circle cx="96.5" cy="85.5" r="6.5"/></g>
+</svg>

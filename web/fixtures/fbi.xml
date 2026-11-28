@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:nr="urn:night-reader:fixture">
+<title>2:17 synthetic Atom feed</title>
+<entry><id>fixture-blackwater-inventory-v2</id><title>Demo record · supplemental inventory note</title>
+<link rel="alternate" href="/demo-records/inventory-supplement"/><published>2026-11-23T12:00:00Z</published>
+<nr:court>Lantern District (fictional)</nr:court><nr:docket>DEMO-01</nr:docket>
+<nr:fixture>Training record. A second count confirms that two register pages are missing. It offers no evidence about who removed them.</nr:fixture></entry></feed>

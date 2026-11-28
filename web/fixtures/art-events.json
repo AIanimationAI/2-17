@@ -1,0 +1,44 @@
+[
+  {
+    "release": "21-331",
+    "date": "2021-11-18",
+    "person": "Inigo Philbrick",
+    "stage": "Guilty plea",
+    "title": "Philbrick pleaded guilty to wire fraud.",
+    "detail": "Philbrick admitted one count concerning fraud in his art business.",
+    "corroboratedBy": [
+      "22-302",
+      "23-331"
+    ]
+  },
+  {
+    "release": "22-171",
+    "date": "2022-05-23",
+    "person": "Inigo Philbrick",
+    "stage": "Sentenced",
+    "title": "Philbrick received an 84-month prison sentence.",
+    "detail": "The court imposed a seven-year term for the art fraud.",
+    "corroboratedBy": [
+      "22-302",
+      "23-331"
+    ]
+  },
+  {
+    "release": "22-302",
+    "date": "2022-09-23",
+    "person": "Robert Newland",
+    "stage": "Guilty plea",
+    "title": "Newland admitted conspiracy to commit wire fraud.",
+    "detail": "Newland entered a guilty plea concerning his role in the art-business fraud.",
+    "corroboratedBy": []
+  },
+  {
+    "release": "23-331",
+    "date": "2023-09-20",
+    "person": "Robert Newland",
+    "stage": "Sentenced",
+    "title": "Newland received a 20-month prison sentence.",
+    "detail": "The court imposed a prison term of twenty months on Newland.",
+    "corroboratedBy": []
+  }
+]

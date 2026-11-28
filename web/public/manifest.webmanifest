@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "2:17",
+  "short_name": "2:17",
+  "description": "Private horror stories and source-led podcasts for bedtime.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#18262b",
+  "theme_color": "#18262b",
+  "icons": [
+    {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

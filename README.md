@@ -1,4 +1,21 @@
-# 2.17
+# 2:17
+
+## Current web studio
+
+Create an English-language podcast from a case file or a personal story. Each podcast has an interactive board with photographs, sources and red threads. Your boards are saved under **My profile → My boards** in the same browser.
+
+With Node.js 24.10 or later in the 24.x series, run these commands from the repository root.
+
+```sh
+cd web
+npm ci
+npm run build
+npm start
+```
+
+Open [the local studio](http://127.0.0.1:4173/). The demo uses local fixtures and test payments. See the [web project and detailed setup](web/README.md) for optional voices, imports and the editorial desk.
+
+## Original mobile prototype
 
 2.17 is a minimal horror reading app for iOS and Android. The current direction is quiet, book-like, and functional: warm paper, graphite text, soft cards, subtle glitch on the intro, and a calm reader with page-style navigation.
 

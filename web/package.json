@@ -1,0 +1,34 @@
+{
+  "name": "night-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.10.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/main.ts",
+    "build": "tsc -p tsconfig.server.json && tsc -p tsconfig.json",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/editorial.test.ts tests/provenance.test.ts tests/production.test.ts tests/photos.test.ts",
+    "setup:night-model": "node scripts/setup-night-model.mjs",
+    "test:studio": "node --disable-warning=ExperimentalWarning tests/studio-flow.mjs",
+    "test:edition": "node --disable-warning=ExperimentalWarning tests/edition.mjs",
+    "test:night": "node --disable-warning=ExperimentalWarning tests/night.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "import": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/cli.ts import",
+    "admin:password": "node --env-file-if-exists=.env server/cli.ts password"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "fast-xml-parser": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.56.0",
+    "typescript": "~5.9.3"
+  },
+  "config": {
+    "productSlug": "217stories"
+  }
+}

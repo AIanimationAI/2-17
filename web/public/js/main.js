@@ -1,0 +1,85 @@
+import { api, main, shell, title, t, icon, h, } from "./common.js";
+import { tonight, fiction, cases, brief, saved, dossier, } from "./locales/en/pages.js";
+import { profile } from "./locales/en/profile.js";
+import { listenerProfile } from "./profile-settings.js";
+import { mysteries } from "./locales/en/mysteries.js";
+import { minuteDesk } from "./locales/en/studio-minutes.js";
+import { caseDesk } from "./locales/en/case-desk.js";
+import { archive } from "./locales/en/archive.js";
+import { studio, listen } from "./locales/en/night-studio.js";
+import { reader } from "./locales/en/reader.js";
+import { workbook } from "./locales/en/workbook.js";
+import { collection } from "./locales/en/collection.js";
+import { admin } from "./locales/en/admin.js";
+import { revealHeading } from "./motion.js";
+history.scrollRestoration = "manual";
+shell();
+function useSavedSpeed(audio) {
+    const rate = Number(listenerProfile().rate);
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
+}
+document.addEventListener("loadedmetadata", event => {
+    if (event.target instanceof HTMLAudioElement)
+        useSavedSpeed(event.target);
+}, true);
+window.addEventListener("pageshow", event => {
+    if (event.persisted)
+        document.querySelectorAll("audio").forEach(useSavedSpeed);
+});
+async function openPage() {
+    const p = location.pathname;
+    if (p === "/")
+        return tonight();
+    if (p === "/desk/profile")
+        return profile();
+    if (p === "/mysteries")
+        return mysteries();
+    if (p === "/studio/minutes")
+        return minuteDesk();
+    if (p === "/desk" || p.startsWith("/desk/"))
+        return caseDesk(p.slice(6));
+    if (p === "/studio/horror")
+        return studio("horror");
+    if (p === "/studio/podcast")
+        return studio("podcast");
+    if (p.startsWith("/listen/"))
+        return listen(p.slice(8));
+    if (p === "/admin")
+        return admin();
+    if (p === "/workbook")
+        return workbook();
+    if (p === "/collection")
+        return collection();
+    if (p.startsWith("/story/"))
+        return reader(await api("/api" + p));
+    if (p.startsWith("/case/"))
+        return dossier(await api("/api" + p));
+    const d = await api("/api/edition");
+    (({
+        "/archive": archive,
+        "/fiction": fiction,
+        "/cases": cases,
+        "/brief": brief,
+        "/saved": saved,
+    })[p] || tonight)(d);
+}
+openPage()
+    .then(() => {
+    revealHeading(main.querySelector("h1"));
+})
+    .catch((e) => {
+    title("Edition unavailable");
+    main.innerHTML =
+        '<section class="empty">' +
+            icon("book") +
+            "<h1>" +
+            t.error +
+            "</h1><p>" +
+            h(e.message) +
+            '</p><a href="' +
+            h(location.pathname) +
+            '" class="soft-button">' +
+            t.retry +
+            "</a></section>";
+});
