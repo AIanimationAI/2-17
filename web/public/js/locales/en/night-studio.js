@@ -1,4 +1,5 @@
 import { assembleBoard, bindSavedBoard, isPodcast, savedBoardMarkup } from "./podcast-board.js";
+import { hosted, publicAudio } from "../../public-edition.js";
 import { listenerProfile, saveProfile, validRate } from "../../profile-settings.js";
 import { allCases, personalCase, fileEpisode } from "./case-desk.js";
 import { bindDossierExport } from "./episode-export.js";
@@ -87,7 +88,7 @@ export async function studio(mode) {
     </div></details>
     <p class="studio-note" id="engine-note"></p>
     <button class="ink-action" id="make-night" type="submit">Create &amp; listen ${icon("chevron")}</button>
-    <a class="credit-link" href="/studio/minutes">Studio minutes</a><p id="studio-status" role="status"></p>${horror ? "" : "</div>"}</form></div></div>`;
+    ${hosted ? "" : '<a class="credit-link" href="/studio/minutes">Studio minutes</a>'}<p id="studio-status" role="status"></p>${horror ? "" : "</div>"}</form></div></div>`;
     const form = main.querySelector("#night-form");
     const btn = form.querySelector("#make-night");
     const material = form.querySelector("#material");
@@ -176,7 +177,7 @@ export async function studio(mode) {
                 ? ("Choose a setting and mood for your reading.")
                 : ability.model
                     ? "Written on this computer. Saved in this browser."
-                    : "Guided mode uses the three story starters. Install the local model for free-form ideas."
+                    : hosted ? "Choose a setting and mood for your private night story." : "Guided mode uses the three story starters. Install the local model for free-form ideas."
             : catalogCase
                 ? catalogCase.note
                 : !creative(value)
@@ -489,15 +490,17 @@ export async function listen(id, auto = false) {
         catch { }
     };
     bindTransport(player, audio, status);
+    function stopDeviceVoice() {
+        if (!speech)
+            return;
+        speech.onstart = speech.onresume = speech.onend = speech.onerror = speech.onpause = null;
+        window.speechSynthesis.cancel();
+        cover.dataset.rolling = "false";
+    }
     const timer = bindTimer(player, () => {
         timerFinished = true;
         audio.pause();
-        if (speech) {
-            cover.dataset.rolling = "false";
-            speech.onstart = speech.onresume = null;
-            speech.onend = null;
-            window.speechSynthesis.cancel();
-        }
+        stopDeviceVoice();
         make.textContent = speech ? "Listen again" : "Prepare audio";
         status.textContent = "Sleep timer finished.";
     });
@@ -517,10 +520,7 @@ export async function listen(id, auto = false) {
         remember();
         audio.pause();
         if (speech) {
-            cover.dataset.rolling = "false";
-            speech.onstart = speech.onresume = null;
-            speech.onend = null;
-            window.speechSynthesis.cancel();
+            stopDeviceVoice();
             make.textContent = "Listen again";
         }
         if (event.persisted)
@@ -564,13 +564,11 @@ export async function listen(id, auto = false) {
     function deviceReader() {
         if (!("speechSynthesis" in window))
             return false;
-        const voice = window.speechSynthesis
-            .getVoices()
-            .find((v) => v.localService &&
-            v.lang.toLowerCase().startsWith(e.language || "en"));
-        if (!voice)
+        const voices = window.speechSynthesis.getVoices().filter(v => v.localService && v.lang.toLowerCase().startsWith(e.language || "en"));
+        if (!voices.length)
             return false;
-        const parts = e.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [e.text];
+        const turns = e.turns || [{ role: "host", text: e.text }];
+        const parts = turns.flatMap(t => (t.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [t.text]).map(line => ({ line, role: t.role })));
         let i = 0;
         function next() {
             if (i >= parts.length) {
@@ -579,16 +577,19 @@ export async function listen(id, auto = false) {
                 status.textContent = "Episode finished.";
                 return;
             }
-            speech = new SpeechSynthesisUtterance(parts[i++]);
+            const part = parts[i++];
+            speech = new SpeechSynthesisUtterance(part.line);
             speech.lang = tagFor(e.language || "en");
-            speech.voice = voice;
+            const alternate = (e.voice === "low") !== (part.role === "partner");
+            speech.voice = voices[alternate && voices.length > 1 ? 1 : 0];
             speech.rate = 0.9 * Number(rate.value);
-            speech.onstart = speech.onresume = () => { cover.dataset.rolling = "true"; };
-            speech.onpause = () => { cover.dataset.rolling = "false"; };
+            speech.onstart = speech.onresume = () => { cover.dataset.rolling = "true"; status.textContent = "Playing"; };
+            speech.onpause = () => { cover.dataset.rolling = "false"; status.textContent = "Paused"; };
             speech.onend = () => { cover.dataset.rolling = "false"; next(); };
             speech.onerror = () => {
                 cover.dataset.rolling = "false";
                 make.textContent = "Listen again";
+                status.textContent = "The device voice stopped. Tap to restart.";
             };
             window.speechSynthesis.speak(speech);
         }
@@ -689,10 +690,48 @@ export async function listen(id, auto = false) {
             make.disabled = false;
         }
     }
-    make.onclick = () => void prepare();
+    async function playPublic() {
+        make.disabled = true;
+        status.textContent = "Opening your recording…";
+        try {
+            const sound = await publicAudio(e);
+            if (sound) {
+                await saveRecording(id, sound).catch(() => undefined);
+                attach(sound, auto);
+            }
+            else {
+                main.querySelector("#dossier-export").hidden = true;
+                function offerDevice() {
+                    if (deviceReader()) {
+                        status.textContent = "Your episode is ready to read aloud on this device.";
+                        window.speechSynthesis.removeEventListener("voiceschanged", offerDevice);
+                    }
+                    else {
+                        status.textContent = "An English device voice is needed for this script. The transcript and case board are saved below.";
+                        make.textContent = "Check device voices";
+                        make.onclick = offerDevice;
+                    }
+                }
+                if ("speechSynthesis" in window)
+                    window.speechSynthesis.addEventListener("voiceschanged", offerDevice);
+                offerDevice();
+            }
+        }
+        catch {
+            status.textContent = "The recording could not load. Your script and board are saved.";
+            make.textContent = "Retry audio";
+            make.onclick = () => void playPublic();
+        }
+        finally {
+            make.disabled = false;
+        }
+    }
+    make.onclick = hosted ? () => void playPublic() : () => void prepare();
     const blob = await recording(id).catch(() => undefined);
     if (blob)
         attach(blob, auto);
+    else if (hosted)
+        await playPublic();
     else if (e.studioStyle)
         await offer(auto);
     else if (auto)

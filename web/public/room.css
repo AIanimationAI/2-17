@@ -12,7 +12,13 @@
 @media(forced-colors:active){.print-label b,.radio-play{border:1px solid ButtonText}}
 
 .room #main { margin: 0; padding: 0; max-width: none; min-height: 0; }
-.room-intro h1 { color: #fff0cf; }
+.wall {
+  background-color: var(--wall-ochre);
+  background-image: linear-gradient(to top,#3d250bb5,transparent 9%),var(--wall-shade),var(--wall-texture);
+  background-blend-mode: normal,normal,luminosity;
+  background-size:cover;
+}
+.room-intro h1 { color: #fff3d7; letter-spacing: -.065em; }
 .room-lede, .room-kicker, .down-link { color: #fff0cf; }
 .down-link { border-color: #dcc28f; }
 .room .down-link:focus-visible { outline-color: #ffe1a9; }
@@ -31,14 +37,14 @@
 .radio-image .recorder-art { position: static; z-index: auto; }
 .radio-identity, .tape-menu, .tape-menu select { min-width: 0; }
 .room-floor{position:relative}
-.board-credits{position:absolute;bottom:4px;right:0;color:#e4d5b7;font:12px/1.5 ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.board-credits{position:absolute;bottom:4px;right:var(--gutter);color:#fff1ce;font:12px/1.5 ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .print-story img{object-position:18% 50%;filter:sepia(.28) contrast(1.13) brightness(.94)}
 .print-beacon img{object-position:50% 56%;filter:grayscale(1) contrast(1.19) brightness(.88)}
 .print-podcast img{filter:grayscale(.95) sepia(.2) contrast(1.18) brightness(.82)}
 .room .print-label{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.04em}
 .wall::before {
   content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
-  background:repeating-linear-gradient(158deg, transparent 0 24px, #e4c78e32 34px 44px, transparent 62px 83px);
+  background:repeating-linear-gradient(158deg, transparent 0 24px, #e4c78e18 34px 44px, transparent 62px 83px);
   mask-image:radial-gradient(ellipse 66% 83% at 15% 8%, #000 2%, #0009 44%, transparent 86%);
 }
 .night-ticket {
@@ -84,7 +90,8 @@
   .room .print-beacon { width:36%; height:32%; right:5.5%; top:9%; }
   .room .print-podcast { width:44%; height:41%; right:5%; bottom:9%; }
   .room .print-profile { width:33%; height:33%; left:7%; bottom:8%; }
-  .room .print-label { font-size:clamp(12px,3.3vw,16px); }
+  .room .print-label { font-size:clamp(13px,3.6vw,16px); white-space:normal; line-height:1.13; }
+  .room .wall { --wall-shade:linear-gradient(180deg,#3f270ab8 2%,#482b0da3 38%,#71451961 70%,#57351185); }
   .chalk-note { width:23%; left:8%; top:4%; }
   .folded-note { top:58%; left:28%; width:25%; transform:rotate(-12deg); }
   .contact-strip { left:44%; top:19%; width:23%; height:14%; padding-block:1.6%; }

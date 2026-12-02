@@ -112,14 +112,14 @@ const places = {
     },
 };
 export const settings = Object.keys(places);
-export function guidedStory(setting, tone) {
+export function guidedStory(setting, tone, variant = crypto.getRandomValues(new Uint32Array(1))[0] % 3) {
     const p = places[setting];
     const titles = [
         "The Second Shift",
         "A Place Until Morning",
         "The Other Chair",
     ];
-    const pick = crypto.getRandomValues(new Uint32Array(1))[0] % titles.length;
+    const pick = variant;
     const opening = [
         "When I took the night shift at " +
             p.name +

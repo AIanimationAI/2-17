@@ -1,4 +1,4 @@
-import {art,h} from "../../common.js";
+import {api,art,h,type Story} from "../../common.js";
 import type {NightEpisode,NightSource} from "../../night-store.js";
 import {allCases, type PersonalCase} from "./case-desk.js";
 
@@ -18,9 +18,9 @@ async function sourceMarkup(ref:NightSource) {
   }
   let excerpt="";
   if(/^\/story\/[\w-]+$/.test(ref.url)){
-    const reply=await fetch("/api"+ref.url);
-    if(reply.ok){const story=await reply.json();excerpt=story.deck+"\n"+story.paragraphs.join("\n");}
-  }else if(/^\/demo-records\/[\w-]+$/.test(ref.url)){
+    const story=await api<Story>("/api"+ref.url);
+    excerpt=story.deck+"\n"+story.paragraphs.join("\n");
+  }else if(/^\/demo-records\/[\w-]+(?:\.html)?$/.test(ref.url)){
     const reply=await fetch(ref.url);
     if(reply.ok)excerpt=new DOMParser().parseFromString(await reply.text(),"text/html").querySelector("main")?.textContent||"";
   }

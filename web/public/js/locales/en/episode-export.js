@@ -1,4 +1,4 @@
-import { art, h } from "../../common.js";
+import { api, art, h } from "../../common.js";
 import { allCases } from "./case-desk.js";
 function asData(blob) {
     return new Promise((ok, fail) => { const reader = new FileReader(); reader.onload = () => ok(String(reader.result)); reader.onerror = () => fail(reader.error); reader.readAsDataURL(blob); });
@@ -17,13 +17,10 @@ async function sourceMarkup(ref) {
     }
     let excerpt = "";
     if (/^\/story\/[\w-]+$/.test(ref.url)) {
-        const reply = await fetch("/api" + ref.url);
-        if (reply.ok) {
-            const story = await reply.json();
-            excerpt = story.deck + "\n" + story.paragraphs.join("\n");
-        }
+        const story = await api("/api" + ref.url);
+        excerpt = story.deck + "\n" + story.paragraphs.join("\n");
     }
-    else if (/^\/demo-records\/[\w-]+$/.test(ref.url)) {
+    else if (/^\/demo-records\/[\w-]+(?:\.html)?$/.test(ref.url)) {
         const reply = await fetch(ref.url);
         if (reply.ok)
             excerpt = new DOMParser().parseFromString(await reply.text(), "text/html").querySelector("main")?.textContent || "";

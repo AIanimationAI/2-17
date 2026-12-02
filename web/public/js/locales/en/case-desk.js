@@ -1,4 +1,5 @@
 import { api, h, main, title } from "../../common.js";
+import { hosted } from "../../public-edition.js";
 import { episode, nights } from "../../night-store.js";
 let conn;
 function database() {
@@ -108,7 +109,7 @@ export async function caseDesk(id = "") {
     main.innerHTML = `<section class="studio-wrap desk-sheet"><a href="/desk" class="back">My desk</a><small>${f.kind === "fiction" ? "Fiction · horror project" : "Personal investigation · unverified notes"}</small><h1>${h(f.title)}</h1>
     ${item && !f.episodes.includes(attach) ? `<button id="attach-now" class="ink-action">File “${h(item.title)}” here</button>` : ""}
     ${f.cover ? `<img class="desk-cover" src="${h(f.cover)}" alt="Personal case artwork">` : ""}
-    <details class="export-box"><summary>Find an archive photograph</summary><form id="photo-search"><label>Photo subject<input name="q" placeholder="Place, building or subject" required minlength="2" maxlength="120"></label><button class="soft-button">Search Openverse</button></form><div class="photo-enclosures" id="photo-results" aria-live="polite"></div></details>
+    <details class="export-box"><summary>Find an archive photograph</summary><form id="photo-search"><label>Photo subject<input name="q" placeholder="Place, building or subject" required minlength="2" maxlength="120"></label><button class="soft-button">${hosted ? "Search reviewed photos" : "Search Openverse"}</button></form><div class="photo-enclosures" id="photo-results" aria-live="polite"></div></details>
     ${f.photo ? `<figure class="photo-enclosures"><img class="desk-cover" src="${h(f.photo.src)}" alt="${h(f.photo.caption)}"><figcaption>${h(f.photo.caption)} · <a href="${h(f.photo.page)}">${h(f.photo.creator)}</a> · <a href="${h(f.photo.licenseUrl)}">${h(f.photo.license)}</a></figcaption></figure>` : ""}
     <form id="case-notes"><label>Case name<input name="title" required maxlength="100" value="${h(f.title)}"></label>
     <label>Field notes<textarea name="notes" rows="5" maxlength="6500" placeholder="${f.kind === "fiction" ? "Where does your story begin?" : "What do you know? What remains open?"}">${h(f.notes)}</textarea></label>

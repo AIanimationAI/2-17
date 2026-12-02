@@ -2,6 +2,7 @@ import { api, main, shell, title, t, icon, h, } from "./common.js";
 import { tonight, fiction, cases, brief, saved, dossier, } from "./locales/en/pages.js";
 import { profile } from "./locales/en/profile.js";
 import { listenerProfile } from "./profile-settings.js";
+import { hosted } from "./public-edition.js";
 import { mysteries } from "./locales/en/mysteries.js";
 import { minuteDesk } from "./locales/en/studio-minutes.js";
 import { caseDesk } from "./locales/en/case-desk.js";
@@ -28,13 +29,19 @@ window.addEventListener("pageshow", event => {
         document.querySelectorAll("audio").forEach(useSavedSpeed);
 });
 async function openPage() {
-    const p = location.pathname;
+    const p = location.pathname.replace(/\/+$/, "") || "/";
     if (p === "/")
         return tonight();
     if (p === "/desk/profile")
         return profile();
     if (p === "/mysteries")
         return mysteries();
+    if (hosted && (p === "/admin" || p === "/studio/minutes")) {
+        const heading = p === "/admin" ? "Editor desk" : "Studio minutes";
+        title(heading);
+        main.innerHTML = `<section class="studio-wrap"><h1>${heading}</h1><p>${p === "/admin" ? "The editorial desk runs in the local studio." : "The public listening room is free."}</p><a class="section-link" href="/studio/podcast">Open the podcast studio</a></section>`;
+        return;
+    }
     if (p === "/studio/minutes")
         return minuteDesk();
     if (p === "/desk" || p.startsWith("/desk/"))
@@ -55,14 +62,17 @@ async function openPage() {
         return reader(await api("/api" + p));
     if (p.startsWith("/case/"))
         return dossier(await api("/api" + p));
-    const d = await api("/api/edition");
-    (({
+    const section = ({
         "/archive": archive,
         "/fiction": fiction,
         "/cases": cases,
         "/brief": brief,
         "/saved": saved,
-    })[p] || tonight)(d);
+    })[p];
+    if (section)
+        return section(await api("/api/edition"));
+    title("Page not found");
+    main.innerHTML = '<section class="empty"><h1>Page not found</h1><p>This link may have changed.</p><a class="soft-button" href="/">Back to the listening room</a></section>';
 }
 openPage()
     .then(() => {

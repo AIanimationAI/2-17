@@ -1,3 +1,4 @@
+import { hosted } from "../../public-edition.js";
 import { boothPortrait, listenerProfile } from "../../profile-settings.js";
 import { mountCord } from "./board-cord.js";
 import { icon, main, title } from "../../common.js";
@@ -83,7 +84,7 @@ async function wireRadio(unit: HTMLElement) {
   let current = "", objectUrl = "", revision = 0, touched = false, ready = false;
   let items: NightEpisode[] = [];
   const sponsor=unit.querySelector<HTMLAnchorElement>("#episode-sponsor")!;
-  void fetch("/api/night/sponsor").then(r=>r.json()).then(info=>{
+  if (!hosted) void fetch("/api/night/sponsor").then(r=>r.json()).then(info=>{
     if(info && /^https:\/\//.test(info.url)){sponsor.href=info.url;sponsor.textContent="Sponsored by "+info.name;sponsor.hidden=!!current;}
   }).catch(()=>{});
   const dossier=unit.querySelector<HTMLAnchorElement>("#featured-dossier")!;
@@ -138,11 +139,11 @@ async function wireRadio(unit: HTMLElement) {
     status.textContent = "";
     name.textContent = item?.title || "The Milwaukee investigation";
     kind.textContent = item ? "Your recording · " + item.label : "Real case · Free episode";
-    open.href = item ? "/listen/" + encodeURIComponent(id) : "/studio/podcast?source=jeffrey-dahmer";
-    open.textContent = item ? "Open recording" : "Episode sources";
+    open.href = item ? "/listen/" + encodeURIComponent(id) + (item.board ? "#episode-board" : "") : "/studio/podcast?source=jeffrey-dahmer";
+    open.textContent = item ? (item.board ? "Open episode board" : "Open recording") : "Episode sources";
     play.hidden = false;
     play.disabled = true;
-    open.hidden = !!item;
+    open.hidden = false;
     range.parentElement!.hidden = true;
     button();
     audio.removeAttribute("src");
@@ -157,11 +158,8 @@ async function wireRadio(unit: HTMLElement) {
     audio.src = objectUrl || "/samples/milwaukee-investigation.wav";
     play.disabled = false;
     range.parentElement!.hidden = false;
-    if (!item) {unit.querySelector("#radio-duration")!.textContent="–:––";unit.querySelector("#radio-elapsed")!.textContent="0:00";}
-    if (item) {
-      unit.querySelector("#radio-duration")!.textContent = "–:––";
-      unit.querySelector("#radio-elapsed")!.textContent = "0:00";
-    }
+    unit.querySelector("#radio-duration")!.textContent = "–:––";
+    unit.querySelector("#radio-elapsed")!.textContent = "0:00";
   }
   audio.addEventListener("loadedmetadata", loaded);
   if (audio.readyState >= 1) loaded();
@@ -209,7 +207,7 @@ export function listeningRoom() {
   main.className = "home-room";
   main.innerHTML = `<section class="wall" aria-labelledby="room-title"><div class="frame room-floor">
       <div class="room-intro"><p class="room-kicker">Personal audio studio</p><h1 id="room-title">Still<br>awake?</h1>
-        <p class="room-lede">Pick a photograph. Follow a mystery, make a story, or find a voice for the small hours.</p>
+        <p class="room-lede">Make a podcast from a case file, or settle in with a ghost story.</p>
         <a class="down-link" id="play-tonight" href="#radio">Play tonight’s episode <span aria-hidden="true">↓</span></a>
       </div>
       <div class="evidence-board" role="group" aria-label="Studio board">

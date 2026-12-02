@@ -134,6 +134,7 @@ export type Setting = keyof typeof places;
 export function guidedStory(
   setting: Setting,
   tone: string,
+  variant = crypto.getRandomValues(new Uint32Array(1))[0] % 3,
 ): Script {
   const p = places[setting];
   const titles = [
@@ -141,7 +142,7 @@ export function guidedStory(
     "A Place Until Morning",
     "The Other Chair",
   ];
-  const pick = crypto.getRandomValues(new Uint32Array(1))[0] % titles.length;
+  const pick = variant;
   const opening = [
     "When I took the night shift at " +
       p.name +

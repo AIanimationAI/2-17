@@ -1,12 +1,21 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=platform/index.html" />
-    <title>2.17 Night Story Platform</title>
+    <title>2:17 · Listening Room</title>
+    <link rel="canonical" href="https://small-hours-listening-room.totpx.chatgpt.site/" />
+    <script>
+      const studio = "https://small-hours-listening-room.totpx.chatgpt.site/";
+      const target = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+        ? new URL("platform/index.html", location.href) : new URL(studio);
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    </script>
   </head>
   <body>
-    <p><a href="platform/index.html">Open 2.17 Night Story Platform</a></p>
+    <p><a href="https://small-hours-listening-room.totpx.chatgpt.site/">Open the 2:17 listening room</a></p>
+    <p><a href="platform/index.html">Open the original prototype</a></p>
   </body>
 </html>

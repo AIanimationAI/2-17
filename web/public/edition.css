@@ -1,5 +1,8 @@
 /* Shared cabinet, paper and ink across the listening room and its archive. */
 :root {
+  --wall-ochre: #b28237;
+  --wall-texture: url(/art/radio-wall.webp);
+  --wall-shade: linear-gradient(104deg, #432a0c9e 3%, #462b0e91 35%, #70441757 64%, #51300e75);
   --cabinet: #19292d;
   --paper: #efe7d3;
   --paper-light: #f7f0df;
@@ -23,8 +26,9 @@
 .room #foot { border-top: 1px solid #586052; }
 .paper-edition {
   --ink: #213034; --muted: #575b50; --line: #c9bfa8; --strong-line: #93866c; --soft: #e6dbc3; --accent: #744125;
-  min-height: 100vh; color: var(--ink); background-color: #39352b;
-  background-image: linear-gradient(95deg,#171e20b5,#211f1ca8 50%,#191f24b5), url(/art/radio-wall.webp);
+  min-height: 100vh; color: var(--ink); background-color: var(--wall-ochre);
+  background-image: var(--wall-shade), var(--wall-texture);
+  background-blend-mode: normal, luminosity;
   background-size: auto, 1440px auto; background-position: center top; background-attachment: fixed;
 }
 .paper-edition #main {
@@ -90,6 +94,7 @@
 .paper-edition.dim-listening #main .section-link { color: #ecca83; }
 .paper-edition.dim-listening :is(a,button,input,select,summary):focus-visible { outline-color: #f1cd86; }
 @media(max-width:640px) {
+  .paper-edition { background-attachment: scroll; }
   .paper-edition #main { width: calc(100% - 16px); margin: 10px auto 14px; padding: 23px clamp(12px,4vw,21px); }
   .paper-edition #main.library-layout { display: block; }
 }

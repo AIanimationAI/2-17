@@ -2,6 +2,8 @@
 
 ## Current web studio
 
+[Open the live 2:17 studio](https://small-hours-listening-room.totpx.chatgpt.site/)
+
 Create an English-language podcast from a case file or a personal story. Each podcast has an interactive board with photographs, sources and red threads. Your boards are saved under **My profile → My boards** in the same browser.
 
 With Node.js 24.10 or later in the 24.x series, run these commands from the repository root.

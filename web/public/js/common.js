@@ -1,4 +1,5 @@
 import { language, tagFor } from "./language.js";
+import { hosted, publicData } from "./public-edition.js";
 export const locale = language;
 const messages = {
     en: {
@@ -81,6 +82,8 @@ export class HttpError extends Error {
     }
 }
 export async function api(url, b) {
+    if (hosted)
+        return publicData(url, b);
     const res = await fetch(url, b === undefined
         ? { cache: "no-store" }
         : {
@@ -163,7 +166,7 @@ export function shell() {
         <a class="saves-link" href="/desk"${p === "/desk" ? ' aria-current="page"' : p.startsWith("/desk/") ? ' aria-current="location"' : ""}>${icon("bookmark")}My desk</a>
       </div>`;
     document.getElementById("foot").innerHTML =
-        '<div class="gallery-foot">' + resume + '<a href="/admin">' + icon("lock") + ' Editor desk</a></div><span id="announce" role="status" class="sr"></span>';
+        '<div class="gallery-foot">' + resume + (hosted ? '' : '<a href="/admin">' + icon("lock") + ' Editor desk</a>') + '</div><span id="announce" role="status" class="sr"></span>';
 }
 export function title(v) {
     document.title = v + " · 2:17";
