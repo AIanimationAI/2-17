@@ -2,7 +2,7 @@ import { api, main, shell, title, t, icon, h, } from "./common.js";
 import { tonight, fiction, cases, brief, saved, dossier, } from "./locales/en/pages.js";
 import { profile } from "./locales/en/profile.js";
 import { listenerProfile } from "./profile-settings.js";
-import { hosted } from "./public-edition.js";
+import { hosted, itemUrl } from "./public-edition.js";
 import { mysteries } from "./locales/en/mysteries.js";
 import { minuteDesk } from "./locales/en/studio-minutes.js";
 import { caseDesk } from "./locales/en/case-desk.js";
@@ -14,6 +14,11 @@ import { collection } from "./locales/en/collection.js";
 import { admin } from "./locales/en/admin.js";
 import { revealHeading } from "./motion.js";
 history.scrollRestoration = "manual";
+const oldItem = hosted && location.pathname.match(/^\/(listen|desk)\/([\w-]+)\/?$/);
+if (oldItem && oldItem[2] !== "profile") {
+    const params = Object.fromEntries(new URLSearchParams(location.search));
+    history.replaceState(null, "", itemUrl(oldItem[1] === "listen" ? "listen" : "desk", oldItem[2], params) + location.hash);
+}
 shell();
 function useSavedSpeed(audio) {
     const rate = Number(listenerProfile().rate);
@@ -30,6 +35,7 @@ window.addEventListener("pageshow", event => {
 });
 async function openPage() {
     const p = location.pathname.replace(/\/+$/, "") || "/";
+    const personalId = hosted ? new URLSearchParams(location.search).get("id") || "" : "";
     if (p === "/")
         return tonight();
     if (p === "/desk/profile")
@@ -45,11 +51,13 @@ async function openPage() {
     if (p === "/studio/minutes")
         return minuteDesk();
     if (p === "/desk" || p.startsWith("/desk/"))
-        return caseDesk(p.slice(6));
+        return caseDesk(personalId || p.slice(6));
     if (p === "/studio/horror")
         return studio("horror");
     if (p === "/studio/podcast")
         return studio("podcast");
+    if (hosted && p === "/listen")
+        return listen(personalId);
     if (p.startsWith("/listen/"))
         return listen(p.slice(8));
     if (p === "/admin")

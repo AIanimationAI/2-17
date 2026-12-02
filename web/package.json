@@ -15,6 +15,7 @@
     "test:edition": "node --disable-warning=ExperimentalWarning tests/edition.mjs",
     "test:night": "node --disable-warning=ExperimentalWarning tests/night.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:public": "node tests/public-studio.mjs",
     "import": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/cli.ts import",
     "admin:password": "node --env-file-if-exists=.env server/cli.ts password"
   },

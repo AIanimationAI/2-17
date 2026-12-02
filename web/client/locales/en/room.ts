@@ -1,4 +1,4 @@
-import { hosted } from "../../public-edition.js";
+import { hosted, itemUrl } from "../../public-edition.js";
 import { boothPortrait, listenerProfile } from "../../profile-settings.js";
 import { mountCord } from "./board-cord.js";
 import { icon, main, title } from "../../common.js";
@@ -139,7 +139,7 @@ async function wireRadio(unit: HTMLElement) {
     status.textContent = "";
     name.textContent = item?.title || "The Milwaukee investigation";
     kind.textContent = item ? "Your recording · " + item.label : "Real case · Free episode";
-    open.href = item ? "/listen/" + encodeURIComponent(id) + (item.board ? "#episode-board" : "") : "/studio/podcast?source=jeffrey-dahmer";
+    open.href = item ? itemUrl("listen",id) + (item.board ? "#episode-board" : "") : "/studio/podcast?source=jeffrey-dahmer";
     open.textContent = item ? (item.board ? "Open episode board" : "Open recording") : "Episode sources";
     play.hidden = false;
     play.disabled = true;

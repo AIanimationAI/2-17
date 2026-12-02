@@ -1,5 +1,5 @@
 import { assembleBoard, bindSavedBoard, isPodcast, savedBoardMarkup } from "./podcast-board.js";
-import { hosted, publicAudio } from "../../public-edition.js";
+import { hosted, itemUrl, publicAudio } from "../../public-edition.js";
 import { listenerProfile, saveProfile, validRate } from "../../profile-settings.js";
 import { allCases, personalCase, fileEpisode } from "./case-desk.js";
 import { bindDossierExport } from "./episode-export.js";
@@ -36,11 +36,11 @@ export async function showNightList(slot, compact = false) {
         }
         catch { }
         const resume = Number.isFinite(seconds) && seconds > 1;
-        slot.innerHTML = `<a class="resume-night" href="/listen/${encodeURIComponent(last.id)}">${icon("play")}<span><small>${resume ? "Continue listening" : "Your last session"}</small><strong>${h(last.title)}</strong></span>${resume ? `<time>${timecode(seconds)}</time>` : ""}</a>`;
+        slot.innerHTML = `<a class="resume-night" href="${itemUrl("listen", last.id)}">${icon("play")}<span><small>${resume ? "Continue listening" : "Your last session"}</small><strong>${h(last.title)}</strong></span>${resume ? `<time>${timecode(seconds)}</time>` : ""}</a>`;
         return;
     }
     const links = items
-        .map((e) => `<a class="night-history" href="/listen/${encodeURIComponent(e.id)}"><span data-title>${icon("book")} ${h(e.title)}</span><small>${(e.language || "en").toUpperCase()} · ${h(e.label)} · ${new Date(e.created).toLocaleDateString(tagFor(language), { month: "short", day: "numeric" })}</small></a>`)
+        .map((e) => `<a class="night-history" href="${itemUrl("listen", e.id)}"><span data-title>${icon("book")} ${h(e.title)}</span><small>${(e.language || "en").toUpperCase()} · ${h(e.label)} · ${new Date(e.created).toLocaleDateString(tagFor(language), { month: "short", day: "numeric" })}</small></a>`)
         .join("");
     slot.innerHTML = `<h2>Your private sessions</h2>${links}`;
 }
@@ -390,7 +390,7 @@ export async function studio(mode) {
             await saveEpisode(item);
             if (project && selected === "paste")
                 await fileEpisode(project.id, item.id);
-            history.pushState(null, "", "/listen/" + item.id);
+            history.pushState(null, "", itemUrl("listen", item.id));
             window.addEventListener("popstate", () => location.reload(), {
                 once: true,
             });

@@ -1,3 +1,4 @@
+import { itemUrl } from "../../public-edition.js";
 import { episodeBoard, bindEpisodeBoard } from "./episode-board.js";
 import { h, icon, label, pathFor } from "../../common.js";
 import { catalogCases } from "./case-podcasts.js";
@@ -82,7 +83,7 @@ export function bindFinder(form, items, material) {
         return `<section><h2>${heading}</h2>${rows.map(i => {
             const text = `<span><small>${h([i.kind, i.topics[0]].filter(Boolean).join(" · "))}</small><strong>${h(i.title)}</strong></span>`;
             if (i.project)
-                return `<a class="topic-result" href="/desk/${encodeURIComponent(i.value)}">${text}<span>Open case</span></a>`;
+                return `<a class="topic-result" href="${itemUrl("desk", i.value)}">${text}<span>Open case</span></a>`;
             if (i.featured)
                 return `<article class="case-match free-match"><small>REAL CASE · FREE EPISODE</small><h3>${h(i.title)}</h3><audio controls preload="none" aria-label="Play ${h(i.title)}" src="${h(i.featured.audio)}"></audio><a href="${h(i.featured.dossier)}" download>Download audio dossier</a>${i.value === "recording:rendlesham-lights" ? episodeBoard() : ""}</article>`;
             if (i.catalogNote) {
@@ -90,7 +91,7 @@ export function bindFinder(form, items, material) {
                 return `<article class="case-match"><small>${h(i.kind)}</small><h3>${h(i.title)}</h3><p>${h(i.catalogNote)}</p><div class="match-sources">${sources}</div>
           <div class="match-actions"><button class="ink-action" type="button" data-start="${h(i.value)}">Create &amp; listen</button><button class="text-button" type="button" data-source="${h(i.value)}" aria-label="${h(i.title)} · Select options">Options</button></div></article>`;
             }
-            return i.episode ? `<a class="topic-result" href="/listen/${encodeURIComponent(i.value)}">${text}<span>${i.recorded ? "Listen" : "Open script"}</span></a>`
+            return i.episode ? `<a class="topic-result" href="${itemUrl("listen", i.value)}">${text}<span>${i.recorded ? "Listen" : "Open script"}</span></a>`
                 : `<button class="topic-result" data-source="${h(i.value)}" type="button">${text}<span>Select</span></button>`;
         }).join("")}</section>`;
     }

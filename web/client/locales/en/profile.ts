@@ -1,3 +1,4 @@
+import { itemUrl } from "../../public-edition.js";
 import { art, back, h, main, title } from "../../common.js";
 import { nights } from "../../night-store.js";
 import { isPodcast } from "./podcast-board.js";
@@ -28,7 +29,7 @@ async function showBoards(slot: HTMLElement) {
     const items = (await nights()).filter(isPodcast);
     slot.innerHTML = items.length ? `<ul class="profile-board-list">${items.map(e => {
       const photo = e.photos?.[0]?.src || e.board?.pins.episode?.image || art(e.art);
-      return `<li><a href="/listen/${encodeURIComponent(e.id)}#episode-board"><img loading="lazy" src="${h(photo)}" alt=""><span>
+      return `<li><a href="${itemUrl("listen",e.id)}#episode-board"><img loading="lazy" src="${h(photo)}" alt=""><span>
         <small>${h(e.label)} · ${h(new Date(e.created).toLocaleDateString("en", {month:"short", day:"numeric", year:"numeric"}))}</small>
         <strong>${h(e.title)}</strong></span><span aria-hidden="true">↗</span></a></li>`;
     }).join("")}</ul>` : '<p>Your first board will appear here when you make a podcast.</p><a class="section-link" href="/studio/podcast">Make a podcast</a>';

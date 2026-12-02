@@ -2,6 +2,13 @@ import type { ArchivePhoto, NightEpisode } from "./night-store.js";
 
 export const hosted = document.documentElement.dataset.edition === "public";
 
+export function itemUrl(section:"listen"|"desk", id:string, params:Record<string,string> = {}) {
+  const search = new URLSearchParams(params);
+  if (hosted) search.set("id",id);
+  const path = hosted ? "/"+section : "/"+section+"/"+encodeURIComponent(id);
+  return search.size ? path+"?"+search.toString() : path;
+}
+
 interface PublicFiles {
   routes: Record<string, unknown>;
   photos: ArchivePhoto[];

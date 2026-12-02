@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { cp, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,10 +22,7 @@ await mkdir(join(dist,"edition","recordings"),{recursive:true});
 await mkdir(join(dist,"demo-records"),{recursive:true});
 const html = (await readFile(join(assets,"index.html"),"utf8")).replace('<html lang="en">','<html lang="en" data-edition="public">');
 await writeFile(join(dist,"index.html"),html);
-const previousFallback = join(dist, "404.html");
-if (existsSync(previousFallback) && (await readFile(previousFallback,"utf8")).includes('data-edition="public"')) {
-  await unlink(previousFallback);
-}
+await writeFile(join(dist,"404.html"),html);
 
 // Export only the published records from a fresh fixture database.
 const db = database(":memory:");
@@ -43,7 +40,7 @@ let browser;
 try {
   const routes = {"/api/edition":await (await fetchPublic("/api/edition")).json()};
   const edition = routes["/api/edition"];
-  const pages = ["studio/podcast","studio/horror","studio/minutes","desk","desk/profile","mysteries","archive","fiction","cases","brief","saved","workbook","collection","admin"];
+  const pages = ["studio/podcast","studio/horror","studio/minutes","listen","desk","desk/profile","mysteries","archive","fiction","cases","brief","saved","workbook","collection","admin"];
   for (const [kind,rows] of [["case",edition.cases],["story",edition.stories]]) {
     for (const row of rows) {
       const key = "/api/"+kind+"/"+row.id;

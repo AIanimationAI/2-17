@@ -1,4 +1,11 @@
 export const hosted = document.documentElement.dataset.edition === "public";
+export function itemUrl(section, id, params = {}) {
+    const search = new URLSearchParams(params);
+    if (hosted)
+        search.set("id", id);
+    const path = hosted ? "/" + section : "/" + section + "/" + encodeURIComponent(id);
+    return search.size ? path + "?" + search.toString() : path;
+}
 let pending;
 function files() {
     return pending ??= fetch("/edition/catalog.json").then(async (response) => {

@@ -1,5 +1,5 @@
 import {api,h,main,title} from "../../common.js";
-import {hosted} from "../../public-edition.js";
+import {hosted,itemUrl} from "../../public-edition.js";
 import {episode,nights,type ArchivePhoto,type NightSource} from "../../night-store.js";
 
 export type PersonalCase = {
@@ -58,16 +58,16 @@ export async function caseDesk(id="") {
     const cases=await allCases();
     main.innerHTML=`<section class="studio-wrap desk-sheet"><h1>My desk</h1>
     <p>${item?"Choose a case for “"+h(item.title)+"”.":"Keep your investigation notes, story ideas and recordings together on this device."}</p>
-    ${cases.map(f=>`<a class="desk-row" href="/desk/${f.id}${item?"?episode="+encodeURIComponent(attach):""}"><small>${f.kind==="fiction"?"Horror project":"Personal investigation"}</small><strong>${h(f.title)}</strong><span>${f.episodes.length} recordings</span></a>`).join("")}
+    ${cases.map(f=>`<a class="desk-row" href="${itemUrl("desk",f.id,item ? {episode:attach} : {})}"><small>${f.kind==="fiction"?"Horror project":"Personal investigation"}</small><strong>${h(f.title)}</strong><span>${f.episodes.length} recordings</span></a>`).join("")}
     <form id="new-case"><h2>Open a case</h2><label>Case name<input name="title" required maxlength="100" placeholder="Give your case a name" value="${h((params.get("name")||"").slice(0,100))}"></label>
     <label>Case type<select name="kind"><option value="investigation">Personal investigation</option><option value="fiction">Horror project</option></select></label><button class="ink-action">Create case</button></form>
-    <div class="actions"><a href="/saved">Reading list</a><a href="/studio/minutes">Studio minutes</a><a href="/desk/profile">My profile</a></div><p role="status"></p></section>`;
+    <div class="actions"><a href="/saved">Reading list</a>${hosted ? "" : '<a href="/studio/minutes">Studio minutes</a>'}<a href="/desk/profile">My profile</a></div><p role="status"></p></section>`;
     const form=main.querySelector<HTMLFormElement>("form")!;
     form.onsubmit=async e=>{e.preventDefault();const d=new FormData(form), name=String(d.get("title")).trim();
       if(!name)return err(Error("Enter a case name."));
       const key=crypto.randomUUID();
       const button=form.querySelector("button")!;button.disabled=true;
-      try{await change(key,()=>({id:key,title:name,kind:d.get("kind")==="fiction"?"fiction":"investigation",notes:"",sources:[],episodes:item?[attach]:[],updated:0}));location.assign("/desk/"+key);}
+      try{await change(key,()=>({id:key,title:name,kind:d.get("kind")==="fiction"?"fiction":"investigation",notes:"",sources:[],episodes:item?[attach]:[],updated:0}));location.assign(itemUrl("desk",key));}
       catch(e){err(e);button.disabled=false;}
     };return;
   }
@@ -87,7 +87,7 @@ export async function caseDesk(id="") {
     <label>Source links <small>One https:// link per line</small><textarea name="sources" rows="2">${h(f.sources.map(s=>s.url).join("\n"))}</textarea></label>
     <div class="actions"><button class="soft-button" value="save">Save notes</button><button class="ink-action" value="record">Make an episode</button></div></form>
     ${f.sources.length?`<h2>Sources</h2>${f.sources.map(s=>`<a class="section-link" target="_blank" rel="noopener noreferrer" href="${h(s.url)}">${h(s.title)}</a>`).join(" ")}`:""}
-    <h2>Recordings</h2>${attached.length?attached.map(e=>`<div class="desk-record"><a href="/listen/${encodeURIComponent(e.id)}?case=${encodeURIComponent(id)}">${h(e.title)}</a><button class="text-button" data-remove="${h(e.id)}" aria-label="Unfile ${h(e.title)}">Unfile</button></div>`).join(""):"<p>Your filed episodes will appear here.</p>"}
+    <h2>Recordings</h2>${attached.length?attached.map(e=>`<div class="desk-record"><a href="${itemUrl("listen",e.id,{case:id})}">${h(e.title)}</a><button class="text-button" data-remove="${h(e.id)}" aria-label="Unfile ${h(e.title)}">Unfile</button></div>`).join(""):"<p>Your filed episodes will appear here.</p>"}
     ${available.length?`<form id="existing-record"><label>File a recording<select name="record">${available.map(e=>`<option value="${h(e.id)}">${h(e.title)}</option>`).join("")}</select></label><button class="soft-button">Add recording</button></form>`:""}
     <p role="status"></p></section>`;
   const searchForm=main.querySelector<HTMLFormElement>("#photo-search")!;
@@ -112,7 +112,7 @@ export async function caseDesk(id="") {
     if(record)location.assign("/studio/podcast?project="+id);
     else {await caseDesk(id);main.querySelector("[role=status]")!.textContent="Notes saved.";}
   }catch(e){err(e);}};
-  const file=async (rec:string)=>{try{await fileEpisode(id,rec);location.assign("/desk/"+id);}catch(e){err(e);}};
+  const file=async (rec:string)=>{try{await fileEpisode(id,rec);location.assign(itemUrl("desk",id));}catch(e){err(e);}};
   const action=main.querySelector<HTMLButtonElement>("#attach-now");if(action)action.onclick=()=>void file(attach);
   const add=main.querySelector<HTMLFormElement>("#existing-record");if(add)add.onsubmit=e=>{e.preventDefault();void file(String(new FormData(add).get("record")));};
   main.querySelectorAll<HTMLButtonElement>("[data-remove]").forEach(b=>b.onclick=async()=>{try{await change(id,c=>({...c!,episodes:c!.episodes.filter(key=>key!==b.dataset.remove)}));await caseDesk(id);}catch(e){err(e);}});

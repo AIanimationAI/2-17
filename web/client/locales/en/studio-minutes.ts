@@ -1,3 +1,4 @@
+import { itemUrl } from "../../public-edition.js";
 import {api, h, main, title} from "../../common.js";
 
 type Pack = {minutes:number; cents:number};
@@ -10,7 +11,7 @@ export async function minuteDesk() {
   main.className="studio-page";
   const params=new URLSearchParams(location.search);
   const episode=params.get("episode") || "";
-  const back=/^[\w-]{1,80}$/.test(episode) ? "/listen/"+episode : "/studio/podcast";
+  const back=/^[\w-]{1,80}$/.test(episode) ? itemUrl("listen",episode) : "/studio/podcast";
   const wallet=await api<Wallet>("/api/studio/wallet",{});
   const current=params.get("order");
   const order=current ? await api<Order>("/api/studio/order",{id:current}) : undefined;
